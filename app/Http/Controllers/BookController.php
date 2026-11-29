@@ -7,67 +7,76 @@ use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Support\Facades\Gate;
 
-class BookController 
+class BookController
 {
+    // Menampilkan daftar buku beserta kategorinya
     public function index()
     {
         $books = Book::with('category')->get();
-        return view('books.index',compact('books'));
+
+        return view('books.index', compact('books'));
     }
 
-    public function show( int $id) 
-    { 
+    // Menampilkan detail buku
+    public function show(int $id)
+    {
         $book = Book::findOrFail($id);
-        return view('books.show', compact('book'));
-    } 
 
+        return view('books.show', compact('book'));
+    }
+
+    // Menampilkan halaman tambah buku
     public function create()
     {
         $categories = Category::orderBy('name')->get();
+
         return view('books.create', compact('categories'));
     }
-    
+
+    // Menyimpan buku baru
     public function store(Request $request)
     {
-    $validated = $request->validate([
-        'title' => 'required|string|max:255',
-        'author' => 'required|string|max:255',
-        'year' => 'required|integer|min:1000|max:9999',
-        'stock' => 'required|integer|min:0',
-        'category_id' => 'required|exists:categories,id',
-    ]);
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'year' => 'required|integer|min:1000|max:9999',
+            'stock' => 'required|integer|min:0',
+            'category_id' => 'required|exists:categories,id',
+        ]);
 
-    Book::create($validated);
+        Book::create($validated);
 
-    return redirect()->route('books.index');
+        return redirect()->route('books.index');
     }
 
+    // Menampilkan halaman edit buku
     public function edit(Book $book)
     {
-    return view('books.edit', compact('book'));
+        return view('books.edit', compact('book'));
     }
 
+    // Memperbarui data buku
     public function update(Request $request, Book $book)
     {
-    $validated = $request->validate([
-        'title' => 'required|string|max:255',
-        'author' => 'required|string|max:255',
-        'year' => 'required|integer|min:1000|max:9999',
-        'stock' => 'required|integer|min:0',
-    ]);
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'year' => 'required|integer|min:1000|max:9999',
+            'stock' => 'required|integer|min:0',
+        ]);
 
-    $book->update($validated);
+        $book->update($validated);
 
-    return redirect()->route('books.index');
+        return redirect()->route('books.index');
     }
 
+    // Menghapus buku dengan pemeriksaan hak akses
     public function destroy(Book $book)
     {
-    Gate::authorize('delete', $book);
+        Gate::authorize('delete', $book);
 
-    $book->delete();
+        $book->delete();
 
-    return redirect()->route('books.index');
+        return redirect()->route('books.index');
     }
-
 }
