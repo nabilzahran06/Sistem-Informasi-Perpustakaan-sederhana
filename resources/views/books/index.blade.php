@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Daftar Buku Perpustakaan</title>
-</head>
-<body>
+
+@extends('layouts.app')
+
+@section('title', 'Daftar Buku Perpustakaan')
+
+@section('content')
 
     <h1>DAFTAR BUKU PERPUSTAKAAN</h1>
 
@@ -63,5 +63,4 @@
         <p>Belum ada data buku.</p>
     @endforelse
 
-</body>
-</html>
+@endsection

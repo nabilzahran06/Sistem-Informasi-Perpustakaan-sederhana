@@ -13,7 +13,6 @@ class AuthController
         return view('auth.login');
     }
 
-    // Memproses login pengguna
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -23,10 +22,9 @@ class AuthController
 
         if (Auth::attempt($credentials)) {
 
-            // Memperbarui session setelah login
             $request->session()->regenerate();
 
-            return redirect()->route('books.index');
+            return redirect()->route('dashboard');
         }
 
         // Jika email atau password salah
