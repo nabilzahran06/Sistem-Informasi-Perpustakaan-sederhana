@@ -16,6 +16,8 @@
             <a href="{{ route('books.index') }}">Books</a>
             <a href="{{ route('categories.index') }}">Categories</a>
             <a href="{{ route('members.index') }}">Members</a>
+            <a href="{{ route('borrowings.index') }}">Peminjaman</a>
+</a>
         </div>
 
         <form action="{{ route('logout') }}" method="POST">

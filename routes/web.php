@@ -4,6 +4,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\BorrowingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
@@ -51,3 +52,19 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/members/{id}', [MemberController::class, 'show'])->name('members.show'); 
 });
+
+// Borrowing Management
+Route::get('/borrowings', [BorrowingController::class, 'index'])
+    ->name('borrowings.index');
+
+Route::get('/borrowings/create', [BorrowingController::class, 'create'])
+    ->name('borrowings.create');
+
+Route::post('/borrowings', [BorrowingController::class, 'store'])
+    ->name('borrowings.store');
+
+Route::get('/borrowings/{id}', [BorrowingController::class, 'show'])
+    ->name('borrowings.show');
+
+Route::post('/borrowings/{id}/return', [BorrowingController::class, 'returnBorrowing'])
+    ->name('borrowings.return');
