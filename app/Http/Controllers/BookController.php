@@ -20,7 +20,7 @@ class BookController
     // Menampilkan detail buku
     public function show(int $id)
     {
-        $book = Book::findOrFail($id);
+        $book = Book::with('category')->findOrFail($id);
 
         return view('books.show', compact('book'));
     }
@@ -46,13 +46,16 @@ class BookController
 
         Book::create($validated);
 
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')
+            ->with('success', 'Buku berhasil ditambahkan.');
     }
 
     // Menampilkan halaman edit buku
     public function edit(Book $book)
     {
-        return view('books.edit', compact('book'));
+        $categories = Category::orderBy('name')->get();
+
+        return view('books.edit', compact('book', 'categories'));
     }
 
     // Memperbarui data buku
@@ -63,20 +66,23 @@ class BookController
             'author' => 'required|string|max:255',
             'year' => 'required|integer|min:1000|max:9999',
             'stock' => 'required|integer|min:0',
+            'category_id' => 'required|exists:categories,id',
         ]);
 
         $book->update($validated);
 
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')
+            ->with('success', 'Buku berhasil diperbarui.');
     }
 
-    // Menghapus buku dengan pemeriksaan hak akses
+    // Menghapus buku
     public function destroy(Book $book)
     {
         Gate::authorize('delete', $book);
 
         $book->delete();
 
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')
+            ->with('success', 'Buku berhasil dihapus.');
     }
 }
