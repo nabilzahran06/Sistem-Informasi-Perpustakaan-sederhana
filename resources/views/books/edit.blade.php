@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Buku</title>
+    <title>Edit Buku | Perpustakaan</title>
 
     <style>
         * {
@@ -99,7 +99,7 @@
             color: #334155;
         }
 
-        input {
+        input, select {
             width: 100%;
             padding: 13px 14px;
             border: 1px solid #cbd5e1;
@@ -111,7 +111,7 @@
             background: white;
         }
 
-        input:focus {
+        input:focus, select:focus {
             border-color: #2563eb;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
@@ -221,15 +221,29 @@
 
 <div class="container">
 
-    <div class="breadcrumb"> 
-
+    <div class="breadcrumb">
+        <a href="{{ route('books.index') }}">Daftar Buku</a>
+        / Edit Buku
     </div>
 
     <div class="page-header">
+        <h1>Edit Data Buku</h1>
+        <p>
+            Perbarui informasi buku yang tersimpan
+            dalam sistem perpustakaan.
+        </p>
+
+        <span class="book-id">
+            ID Buku: #{{ $book->id }}
+        </span>
+    </div>
 
     <div class="card">
 
-        
+        <div class="card-header">
+            <h2>Informasi Buku</h2>
+            <p>Silakan perbarui informasi pada formulir berikut.</p>
+        </div>
 
         @if ($errors->any())
             <div class="alert">
@@ -311,6 +325,27 @@
                     @enderror
                 </div>
 
+                <div class="form-group full-width">
+                    <label for="category_id">Kategori Buku</label>
+
+                    <select name="category_id" id="category_id" required>
+                        <option value="">-- Pilih Kategori --</option>
+
+                        @foreach ($categories as $category)
+                            <option
+                                value="{{ $category->id }}"
+                                {{ old('category_id', $book->category_id) == $category->id ? 'selected' : '' }}
+                            >
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    @error('category_id')
+                        <span class="error">{{ $message }}</span>
+                    @enderror
+                </div>
+
             </div>
 
             <div class="form-actions">
@@ -324,6 +359,7 @@
             </div>
 
         </form>
+
     </div>
 
 </div>
