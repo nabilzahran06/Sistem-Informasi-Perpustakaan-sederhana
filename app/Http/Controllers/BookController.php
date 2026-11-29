@@ -52,6 +52,7 @@ class BookController
     // Menampilkan halaman edit buku
     public function edit(Book $book)
     {
+        $totalBooks = Book::count();
         return view('books.edit', compact('book'));
     }
 
