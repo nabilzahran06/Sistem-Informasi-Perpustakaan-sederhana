@@ -18,15 +18,15 @@ Route::middleware('guest')->group(function () {
 });
 
 // Route logout
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->middleware('auth')
+        ->name('logout');
 
 // Route yang hanya bisa diakses setelah login
-Route::middleware('auth')->group(function () {
+    Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->name('dashboard');
+        ->name('dashboard');
 
     Route::get('/', function () {
         return redirect()->route('dashboard');
@@ -36,9 +36,18 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('categories', CategoryController::class);
 
-    Route::get('/members', [MemberController::class, 'index'])
-        ->name('members.index');
+    Route::get('/members', [MemberController::class, 'index'])->name('members.index');
 
-    Route::get('/members/{id}', [MemberController::class, 'show'])
-        ->name('members.show');
+    Route::get('/members/create', [MemberController::class, 'create'])->name('members.create');
+
+    Route::post('/members', [MemberController::class, 'store'])->name('members.store');
+
+    Route::get('/members/{id}/edit', [MemberController::class, 'edit'])->name('members.edit');
+
+    Route::put('/members/{id}', [MemberController::class, 'update'])->name('members.update');
+
+    Route::delete('/members/{id}', [MemberController::class, 'destroy'])
+    ->name('members.destroy');
+
+    Route::get('/members/{id}', [MemberController::class, 'show'])->name('members.show'); 
 });
