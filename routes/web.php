@@ -8,6 +8,7 @@ use App\Http\Controllers\BorrowingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\UserController;
 
 // Route untuk pengguna yang belum login
 Route::middleware('guest')->group(function () {
@@ -28,6 +29,11 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
+
+        // User Management: Hanya Admin
+Route::middleware('role:admin')->group(function () {
+    Route::resource('users', UserController::class);
+});
 
     Route::get('/', function () {
         return redirect()->route('dashboard');

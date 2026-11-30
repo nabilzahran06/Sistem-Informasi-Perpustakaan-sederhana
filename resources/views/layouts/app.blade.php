@@ -17,13 +17,17 @@
             <a href="{{ route('categories.index') }}">Categories</a>
             <a href="{{ route('members.index') }}">Members</a>
             <a href="{{ route('borrowings.index') }}">Peminjaman</a>
-</a>
-        </div>
+            <a href="{{ route('users.index') }}">Pengguna</a>
 
-        <form action="{{ route('logout') }}" method="POST">
+            <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit">Logout</button>
         </form>
+
+
+        </div>
+
+        
     </nav>
 
     <main>
