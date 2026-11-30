@@ -35,7 +35,34 @@ Route::middleware('guest')->group(function () {
 
     Route::resource('books', BookController::class);
 
-    Route::resource('categories', CategoryController::class);
+    
+
+// Kategori: Hanya Admin yang bisa mengelola
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/categories/create', [CategoryController::class, 'create'])
+            ->name('categories.create');
+
+        Route::post('/categories', [CategoryController::class, 'store'])
+            ->name('categories.store');
+
+    Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])
+        ->name('categories.edit');
+
+    Route::put('/categories/{category}', [CategoryController::class, 'update'])
+        ->name('categories.update');
+
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+        ->name('categories.destroy');
+});
+
+ // Kategori: Admin dan Petugas hanya bisa melihat
+Route::middleware('role:admin,petugas')->group(function () {
+    Route::get('/categories', [CategoryController::class, 'index'])
+        ->name('categories.index');
+
+    Route::get('/categories/{category}', [CategoryController::class, 'show'])
+        ->name('categories.show');
+});
 
     Route::get('/members', [MemberController::class, 'index'])->name('members.index');
 
