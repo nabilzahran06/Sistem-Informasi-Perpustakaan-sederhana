@@ -14,9 +14,9 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            color: #1e293b;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #333;
             min-height: 100vh;
             padding: 40px 20px;
         }
@@ -28,13 +28,17 @@
 
         .breadcrumb {
             font-size: 14px;
-            color: #64748b;
+            color: #777;
             margin-bottom: 24px;
         }
 
         .breadcrumb a {
-            color: #2563eb;
+            color: #193A60;
             text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
         }
 
         .page-header {
@@ -44,7 +48,7 @@
         .page-header h1 {
             font-size: 28px;
             margin-bottom: 8px;
-            color: #0f172a;
+            color: #193A60;
         }
 
         .page-header p {
@@ -55,10 +59,10 @@
 
         .card {
             background: white;
-            border-radius: 14px;
+            border-radius: 12px;
             padding: 32px;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e5e5;
         }
 
         .card-header {
@@ -70,6 +74,7 @@
         .card-header h2 {
             font-size: 19px;
             margin-bottom: 6px;
+            color: #193A60;
         }
 
         .card-header p {
@@ -96,24 +101,24 @@
         label {
             font-size: 14px;
             font-weight: 600;
-            color: #334155;
+            color: #193A60;
         }
 
         input, select {
             width: 100%;
             padding: 13px 14px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #d5dce5;
             border-radius: 8px;
             font-size: 14px;
             outline: none;
             transition: 0.2s;
-            color: #1e293b;
-            background: white;
+            color: #333;
+            background: #f8faff;
         }
 
         input:focus, select:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            border-color: #193A60;
+            box-shadow: 0 0 0 3px rgba(25, 58, 96, 0.1);
         }
 
         input::placeholder {
@@ -126,9 +131,9 @@
         }
 
         .alert {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #b91c1c;
+            background: #fff5f5;
+            border: 1px solid #e8baba;
+            color: #a52a2a;
             padding: 14px;
             border-radius: 8px;
             margin-bottom: 22px;
@@ -146,7 +151,7 @@
 
         .btn {
             padding: 12px 20px;
-            border-radius: 8px;
+            border-radius: 7px;
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
@@ -156,27 +161,28 @@
         }
 
         .btn-cancel {
-            background: #f1f5f9;
-            color: #475569;
+            background: #fff;
+            color: #193A60;
+            border: 1px solid #193A60;
         }
 
         .btn-cancel:hover {
-            background: #e2e8f0;
+            background: #f0f4f9;
         }
 
         .btn-submit {
-            background: #2563eb;
+            background: #193A60;
             color: white;
         }
 
         .btn-submit:hover {
-            background: #1d4ed8;
+            background: #122d4b;
         }
 
         .book-id {
             display: inline-block;
-            background: #eff6ff;
-            color: #2563eb;
+            background: #eaf0f8;
+            color: #193A60;
             padding: 6px 10px;
             border-radius: 6px;
             font-size: 12px;
@@ -221,21 +227,9 @@
 
 <div class="container">
 
-    <div class="breadcrumb">
-        <a href="{{ route('books.index') }}">Daftar Buku</a>
-        / Edit Buku
-    </div>
 
     <div class="page-header">
         <h1>Edit Data Buku</h1>
-        <p>
-            Perbarui informasi buku yang tersimpan
-            dalam sistem perpustakaan.
-        </p>
-
-        <span class="book-id">
-            ID Buku: #{{ $book->id }}
-        </span>
     </div>
 
     <div class="card">
