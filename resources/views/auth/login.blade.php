@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,8 +15,8 @@
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f4f4;
-            color: #222;
+            background-color: #f4f7fb;
+            color: #193A60;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -25,50 +26,52 @@
 
         .login-card {
             width: 100%;
-            max-width: 400px;
-            padding: 36px;
+            max-width: 500px;
+            padding: 44px;
             background-color: #fff;
             border: 1px solid #e5e5e5;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
         }
 
         .login-card h1 {
             text-align: center;
             font-size: 28px;
-            margin-bottom: 10px;
+            color: #193A60;
+            margin-bottom: 12px;
             font-weight: 700;
         }
 
         .subtitle {
             text-align: center;
-            font-size: 14px;
+            font-size: 16px;
             color: #777;
-            margin-bottom: 28px;
+            margin-bottom: 34px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
+            margin-bottom: 10px;
+            font-size: 16px;
             font-weight: 600;
+            color: #193A60;
         }
 
         input {
             display: block;
             width: 100%;
-            padding: 12px 14px;
-            font-size: 14px;
+            padding: 15px 16px;
+            font-size: 16px;
             color: #222;
-            background-color: #fff;
-            border: 1px solid #d5d5d5;
-            border-radius: 7px;
+            background-color: #f8faff;
+            border: 1px solid #d5dce5;
+            border-radius: 9px;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input::placeholder {
@@ -76,7 +79,8 @@
         }
 
         input:focus {
-            border-color: #888;
+            border-color: #193A60;
+            box-shadow: 0 0 0 3px rgba(25, 58, 96, 0.1);
         }
 
         .error-box {
@@ -93,36 +97,37 @@
         .btn-login {
             display: block;
             width: 100%;
-            padding: 13px;
-            margin-top: 8px;
-            background-color: #e5e5e5;
-            color: #222;
-            border: 1px solid #d5d5d5;
-            border-radius: 7px;
-            font-size: 15px;
+            padding: 15px;
+            margin-top: 24px;
+            background-color: #EF4438;
+            color: #fff;
+            border: 1px solid #EF4438;
+            border-radius: 9px;
+            font-size: 17px;
             font-weight: 600;
             cursor: pointer;
             transition: background-color 0.2s;
         }
 
         .btn-login:hover {
-            background-color: #d5d5d5;
+            background-color: #d9362c;
+            border-color: #d9362c;
         }
 
         .footer {
             text-align: center;
-            margin-top: 26px;
-            font-size: 12px;
+            margin-top: 32px;
+            font-size: 14px;
             color: #888;
         }
 
         @media (max-width: 480px) {
             .login-card {
-                padding: 26px 22px;
+                padding: 30px 24px;
             }
 
             .login-card h1 {
-                font-size: 25px;
+                font-size: 24px;
             }
         }
     </style>
@@ -130,7 +135,7 @@
 
 <body>
     <main class="login-card">
-        <h1>Perpustakaan</h1>
+        <h1>Sistem Informasi Perpustakaan</h1>
         <p class="subtitle">Silakan masuk ke akun Anda</p>
 
         @if ($errors->any())
