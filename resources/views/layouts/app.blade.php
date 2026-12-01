@@ -29,7 +29,13 @@
 
         nav h2 {
             font-size: 23px;
-            margin-bottom: 18px;
+            margin-bottom: 0;
+        }
+
+        .nav-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 16px 0;
         }
 
         .nav-menu {
@@ -45,6 +51,10 @@
             padding: 10px 15px;
             border-radius: 6px;
             transition: 0.2s;
+        }
+
+        .nav-menu a:first-child {
+            padding-left: 0;
         }
 
         .nav-menu a:hover {
@@ -121,9 +131,23 @@
                 padding: 18px;
             }
 
+            nav h2 {
+                font-size: 21px;
+            }
+
+            .nav-divider {
+                margin: 14px 0;
+            }
+
             .nav-menu {
                 align-items: stretch;
                 flex-direction: column;
+                gap: 5px;
+            }
+
+            .nav-menu a,
+            .nav-menu a:first-child {
+                padding: 10px;
             }
 
             .nav-menu form {
@@ -146,6 +170,8 @@
 
     <nav>
         <h2>Sistem Informasi Perpustakaan</h2>
+
+        <hr class="nav-divider">
 
         <div class="nav-menu">
             <a href="{{ route('dashboard') }}">Dashboard</a>

@@ -1,242 +1,203 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Kategori</title>
+@extends('layouts.app')
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+@section('title', 'Daftar Kategori')
 
-        body {
-            margin: 0;
-            padding: 35px 20px;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #333;
-        }
+@section('content')
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-        }
+<style>
+    .category-page {
+        color: #333;
+    }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
+    .category-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
 
-        h1 {
-            color: #193A60;
-            margin: 0;
-            font-size: 27px;
-        }
+    .category-header h1 {
+        color: #193A60;
+        margin: 0;
+        font-size: 27px;
+    }
 
-        .btn {
-            display: inline-block;
-            padding: 10px 16px;
-            border: none;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 14px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+    .category-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
 
-        .btn-primary {
-            background: #EF4438;
-            color: white;
-        }
+    .category-table-wrapper {
+        overflow-x: auto;
+    }
 
-        .btn-primary:hover {
-            background: #d9362c;
-        }
+    .category-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
 
-        .btn-edit {
-            background: #193A60;
-            color: white;
-        }
+    .category-table th,
+    .category-table td {
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid #e8edf3;
+    }
 
-        .btn-delete {
-            background: #EF4438;
-            color: white;
-        }
+    .category-table th {
+        background: #193A60;
+        color: white;
+    }
 
-        .btn-back {
-            background: #e3eaf2;
-            color: #193A60;
-        }
+    .category-table tr:hover td {
+        background: #f8fafd;
+    }
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-        }
+    .category-btn {
+        display: inline-block;
+        padding: 9px 14px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        cursor: pointer;
+        font-weight: bold;
+    }
 
-        .alert {
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin-bottom: 18px;
-        }
+    .category-btn-add,
+    .category-btn-delete {
+        background: #EF4438;
+        color: white;
+    }
 
-        .alert-success {
-            background: #e8f7ee;
-            color: #207544;
-        }
+    .category-btn-edit {
+        background: #193A60;
+        color: white;
+    }
 
-        .alert-error {
-            background: #fdecea;
-            color: #c62828;
-        }
+    .category-btn-back {
+        background: #e3eaf2;
+        color: #193A60;
+    }
 
-        .table-wrapper {
-            overflow-x: auto;
-        }
+    .category-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+    .category-actions form {
+        margin: 0;
+    }
 
-        th, td {
-            padding: 14px 12px;
-            text-align: left;
-            border-bottom: 1px solid #e8edf3;
-        }
+    .category-alert {
+        padding: 12px 15px;
+        border-radius: 6px;
+        margin-bottom: 18px;
+    }
 
-        th {
-            background: #193A60;
-            color: white;
-        }
+    .category-success {
+        background: #e8f7ee;
+        color: #207544;
+    }
 
-        tr:hover td {
-            background: #f8fafd;
-        }
+    .category-error {
+        background: #fdecea;
+        color: #c62828;
+    }
 
-        .actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+    .category-empty {
+        text-align: center !important;
+        padding: 30px !important;
+        color: #777;
+    }
+</style>
 
-        .actions form {
-            margin: 0;
-        }
+<div class="category-page">
 
-        .empty {
-            text-align: center;
-            padding: 30px;
-            color: #777;
-        }
+    <div class="category-header">
+        <h1>Daftar Kategori Buku</h1>
 
-        .footer {
-            margin-top: 20px;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 20px 12px;
-            }
-
-            h1 {
-                font-size: 22px;
-            }
-
-            .card {
-                padding: 15px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
-
-        <div class="header">
-            <h1>Daftar Kategori Buku</h1>
-
-            <a href="{{ route('categories.create') }}" class="btn btn-primary">
-                + Tambah Kategori
-            </a>
-        </div>
-
-        @if(session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div class="alert alert-error">
-                {{ session('error') }}
-            </div>
-        @endif
-
-        <div class="card">
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nama Kategori</th>
-                            <th>Jumlah Buku</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @forelse($categories as $category)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $category->name }}</td>
-                                <td>{{ $category->books_count }}</td>
-                                <td>
-                                    <div class="actions">
-                                        <a href="{{ route('categories.edit', $category->id) }}"
-                                           class="btn btn-edit">
-                                            Edit
-                                        </a>
-
-                                        <form action="{{ route('categories.destroy', $category->id) }}"
-                                              method="POST"
-                                              onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button type="submit" class="btn btn-delete">
-                                                Hapus
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4" class="empty">
-                                    Belum ada kategori buku.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="footer">
-            <a href="{{ route('books.index') }}" class="btn btn-back">
-                Kembali ke Daftar Buku
-            </a>
-        </div>
-
+        <a href="{{ route('categories.create') }}"
+           class="category-btn category-btn-add">
+            + Tambah Kategori
+        </a>
     </div>
 
-</body>
-</html>
+    @if(session('success'))
+        <div class="category-alert category-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="category-alert category-error">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    <div class="category-card">
+        <div class="category-table-wrapper">
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Kategori</th>
+                        <th>Jumlah Buku</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse($categories as $category)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $category->name }}</td>
+                            <td>{{ $category->books_count }}</td>
+                            <td>
+                                <div class="category-actions">
+                                    <a href="{{ route('categories.edit', $category->id) }}"
+                                       class="category-btn category-btn-edit">
+                                        Edit
+                                    </a>
+
+                                    <form action="{{ route('categories.destroy', $category->id) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                                class="category-btn category-btn-delete">
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="category-empty">
+                                Belum ada kategori buku.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="{{ route('books.index') }}"
+           class="category-btn category-btn-back">
+            Kembali ke Daftar Buku
+        </a>
+    </div>
+
+</div>
+
+@endsection
