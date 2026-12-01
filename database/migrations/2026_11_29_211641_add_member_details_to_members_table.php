@@ -9,25 +9,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-    Schema::table('members', function (Blueprint $table) {
-        $table->string('member_code')->nullable()->unique();
-        $table->string('name')->nullable();
-        $table->string('email')->nullable()->unique();
-        $table->string('phone')->nullable();
-        $table->text('address')->nullable();
-    });
+        if (!Schema::hasColumn('members', 'member_code')) {
+            Schema::table('members', function (Blueprint $table) {
+                $table->string('member_code')->nullable()->unique();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('members', function (Blueprint $table) {
-            $table->dropColumn([
-                'member_code',
-                'name',
-                'email',
-                'phone',
-                'address',
-            ]);
-        });
+        // Tidak menghapus kolom agar data anggota tetap aman.
     }
 };
