@@ -113,6 +113,132 @@
         color: #777;
         padding: 25px;
     }
+
+    /* Modal Hapus Pengguna */
+    .delete-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .modal-content {
+        background: white;
+        width: 100%;
+        max-width: 430px;
+        padding: 30px;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+        animation: modalAppear 0.2s ease;
+    }
+
+    .modal-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .modal-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fff0ef;
+        color: #EF4438;
+        border-radius: 50%;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .modal-content h2 {
+        color: #193A60;
+        font-size: 21px;
+        margin: 0;
+    }
+
+    .modal-content p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .modal-content strong {
+        color: #193A60;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .cancel-button,
+    .confirm-delete-button {
+        padding: 11px 18px;
+        border-radius: 7px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        font-size: 14px;
+    }
+
+    .cancel-button {
+        background: white;
+        color: #193A60;
+        border: 1px solid #193A60;
+    }
+
+    .confirm-delete-button {
+        background: #EF4438;
+        color: white;
+    }
+
+    .cancel-button:hover {
+        background: #f0f3f7;
+    }
+
+    .confirm-delete-button:hover {
+        background: #d9362c;
+    }
+
+    @keyframes modalAppear {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .table-card {
+            padding: 12px;
+        }
+
+        .modal-content {
+            padding: 24px 18px;
+        }
+
+        .modal-actions {
+            flex-direction: column-reverse;
+        }
+
+        .cancel-button,
+        .confirm-delete-button {
+            width: 100%;
+        }
+    }
 </style>
 
 <div class="users-container">
@@ -126,12 +252,6 @@
     <a href="{{ route('users.create') }}" class="add-user-button">
         + Tambah User
     </a>
-
-    @if(session('success'))
-        <div class="success-message">
-            {{ session('success') }}
-        </div>
-    @endif
 
     <div class="table-card">
 
@@ -167,13 +287,15 @@
 
                                     <form action="{{ route('users.destroy', $user->id) }}"
                                           method="POST"
+                                          class="delete-form"
+                                          data-name="{{ $user->name }}"
                                           style="display:inline;">
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit"
+                                        <button type="button"
                                             class="delete-button"
-                                            onclick="return confirm('Yakin ingin menghapus user ini?')">
+                                            onclick="openDeleteModal(this)">
                                             Hapus
                                         </button>
                                     </form>
@@ -192,4 +314,73 @@
     </div>
 
 </div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="delete-modal" id="deleteModal">
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <div class="modal-icon">!</div>
+            <h2>Konfirmasi Hapus Pengguna</h2>
+        </div>
+
+        <p>
+            Apakah Anda yakin ingin menghapus pengguna
+            <strong id="deleteUserName"></strong>?
+            Data pengguna yang dihapus tidak dapat dikembalikan.
+        </p>
+
+        <div class="modal-actions">
+            <button type="button"
+                class="cancel-button"
+                onclick="closeDeleteModal()">
+                Batal
+            </button>
+
+            <button type="button"
+                class="confirm-delete-button"
+                onclick="confirmDelete()">
+                Ya, Hapus
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let selectedDeleteForm = null;
+
+    function openDeleteModal(button) {
+        selectedDeleteForm = button.closest('.delete-form');
+
+        const userName = selectedDeleteForm.dataset.name;
+
+        document.getElementById('deleteUserName').textContent = userName;
+        document.getElementById('deleteModal').style.display = 'flex';
+    }
+
+    function closeDeleteModal() {
+        document.getElementById('deleteModal').style.display = 'none';
+        selectedDeleteForm = null;
+    }
+
+    function confirmDelete() {
+        if (selectedDeleteForm) {
+            selectedDeleteForm.submit();
+        }
+    }
+
+    document.getElementById('deleteModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeDeleteModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeDeleteModal();
+        }
+    });
+</script>
+
 @endsection

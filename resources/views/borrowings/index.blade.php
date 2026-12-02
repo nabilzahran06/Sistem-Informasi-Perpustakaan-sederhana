@@ -12,12 +12,12 @@
 
     .borrowings-container h1 {
         color: #193A60;
-        font-size: 30px;
-        margin-bottom: 10px;
+        font-size: 28px;
+        margin-bottom: 8px;
     }
 
     .borrowings-description {
-        color: #555;
+        color: #64748b;
         margin-bottom: 25px;
     }
 
@@ -27,106 +27,145 @@
         align-items: center;
         gap: 15px;
         flex-wrap: wrap;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
     }
 
     .borrowings-header h3 {
         color: #193A60;
+        font-size: 19px;
+        margin: 0;
     }
 
     .btn-add {
         display: inline-block;
-        padding: 11px 18px;
-        background-color: #193A60;
+        padding: 11px 17px;
+        background: #EF4438;
         color: white;
         text-decoration: none;
-        border-radius: 7px;
+        border-radius: 6px;
+        font-size: 14px;
         font-weight: 600;
+        transition: 0.2s;
     }
 
     .btn-add:hover {
-        background-color: #122d4b;
+        background: #d9362c;
     }
 
     .success-message {
-        padding: 12px 15px;
+        padding: 13px 16px;
         margin-bottom: 20px;
-        background-color: #e8f5e9;
+        background: #e8f5e9;
         color: #256b35;
         border: 1px solid #b8dfc0;
         border-radius: 7px;
+        font-size: 14px;
     }
 
+    /* Kotak putih seperti halaman Daftar Buku */
     .table-container {
         width: 100%;
         overflow-x: auto;
-        background-color: white;
-        border-radius: 10px;
+        background: white;
+        border-radius: 12px;
         box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        padding: 20px;
     }
 
     .borrowings-table {
         width: 100%;
-        min-width: 850px;
         border-collapse: collapse;
+        min-width: 850px;
     }
 
     .borrowings-table th {
-        background-color: #193A60;
+        background: #193A60;
         color: white;
         padding: 15px;
         text-align: left;
         font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .borrowings-table th:first-child {
+        border-radius: 6px 0 0 0;
+    }
+
+    .borrowings-table th:last-child {
+        border-radius: 0 6px 0 0;
     }
 
     .borrowings-table td {
         padding: 15px;
-        border-bottom: 1px solid #eee;
+        border-bottom: 1px solid #e5eaf0;
         font-size: 14px;
-        color: #333;
-    }
-
-    .borrowings-table tbody tr:hover {
-        background-color: #f8faff;
+        color: #334155;
+        vertical-align: middle;
     }
 
     .borrowings-table tbody tr:last-child td {
-        border-bottom: none;
+        border-bottom: 1px solid #e5eaf0;
+    }
+
+    .borrowings-table tbody tr:hover {
+        background: #f8faff;
+    }
+
+    .borrowing-id {
+        color: #64748b;
+        font-weight: 600;
+    }
+
+    .member-name {
+        color: #193A60;
+        font-weight: 600;
     }
 
     .status-badge {
         display: inline-block;
         padding: 6px 11px;
         border-radius: 20px;
+        background: #eaf0f8;
+        color: #193A60;
         font-size: 12px;
         font-weight: 600;
-        background-color: #eaf0f8;
-        color: #193A60;
+        white-space: nowrap;
     }
 
     .btn-detail {
         display: inline-block;
-        padding: 7px 12px;
-        background-color: #193A60;
-        color: white;
-        text-decoration: none;
+        padding: 8px 12px;
         border-radius: 5px;
+        text-decoration: none;
+        color: white;
         font-size: 13px;
+        font-weight: 500;
+        background: #193A60;
+        transition: 0.2s;
     }
 
     .btn-detail:hover {
-        background-color: #122d4b;
+        background: #122d4b;
     }
 
     .empty-message {
         text-align: center;
-        padding: 30px;
-        color: #777;
+        padding: 35px !important;
+        color: #64748b !important;
     }
 
     @media (max-width: 600px) {
         .borrowings-container h1 {
             font-size: 24px;
+        }
+
+        .table-container {
+            padding: 12px;
+        }
+
+        .borrowings-header {
+            align-items: flex-start;
         }
     }
 </style>
@@ -139,12 +178,7 @@
         Kelola dan pantau data peminjaman buku perpustakaan.
     </p>
 
-    @if(session('success'))
-        <div class="success-message">
-            {{ session('success') }}
-        </div>
-    @endif
-
+    
     <div class="borrowings-header">
         <h3>Data Peminjaman</h3>
 
@@ -154,6 +188,7 @@
     </div>
 
     <div class="table-container">
+
         <table class="borrowings-table">
             <thead>
                 <tr>
@@ -170,9 +205,17 @@
             <tbody>
                 @forelse($borrowings as $borrowing)
                     <tr>
-                        <td>{{ $borrowing->id }}</td>
+                        <td>
+                            <span class="borrowing-id">
+                                {{ $borrowing->id }}
+                            </span>
+                        </td>
 
-                        <td>{{ $borrowing->member->name }}</td>
+                        <td>
+                            <span class="member-name">
+                                {{ $borrowing->member->name }}
+                            </span>
+                        </td>
 
                         <td>{{ $borrowing->user->name }}</td>
 
@@ -203,6 +246,7 @@
                 @endforelse
             </tbody>
         </table>
+
     </div>
 
 </div>

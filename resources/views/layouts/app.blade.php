@@ -126,6 +126,112 @@
             cursor: pointer;
         }
 
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 5px;
+            right: 25px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 350px;
+            max-width: calc(100% - 30px);
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: white;
+            border-radius: 9px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.13);
+            animation: toastSlide 0.3s ease;
+            border-left: 4px solid #268447;
+        }
+
+        .toast.success {
+            border-left-color: #268447;
+        }
+
+        .toast.error {
+            border-left-color: #EF4438;
+        }
+
+        .toast-icon {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e8f5e9;
+            color: #268447;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .toast.error .toast-icon {
+            background: #fff0ef;
+            color: #EF4438;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-content strong {
+            display: block;
+            color: #193A60;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .toast-content p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0 3px;
+        }
+
+        .toast-close:hover {
+            color: #334155;
+        }
+
+        .toast.hide {
+            animation: toastFade 0.3s ease forwards;
+        }
+
+        @keyframes toastSlide {
+            from {
+                opacity: 0;
+                transform: translateX(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes toastFade {
+            to {
+                opacity: 0;
+                transform: translateX(25px);
+            }
+        }
+
         @media (max-width: 600px) {
             nav {
                 padding: 18px;
@@ -162,6 +268,12 @@
                 margin: 25px auto;
                 padding: 0 15px;
             }
+
+            .toast-container {
+                top: 15px;
+                right: 15px;
+                width: auto;
+            }
         }
     </style>
 </head>
@@ -188,9 +300,69 @@
         </div>
     </nav>
 
+    {{-- Toast Notification --}}
+    <div class="toast-container">
+
+        @if(session('success'))
+            <div class="toast success">
+                <div class="toast-icon">✓</div>
+
+                <div class="toast-content">
+                    <strong>Berhasil!</strong>
+                    <p>{{ session('success') }}</p>
+                </div>
+
+                <button type="button" class="toast-close"
+                        onclick="closeToast(this)">
+                    &times;
+                </button>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="toast error">
+                <div class="toast-icon">!</div>
+
+                <div class="toast-content">
+                    <strong>Gagal!</strong>
+                    <p>{{ session('error') }}</p>
+                </div>
+
+                <button type="button" class="toast-close"
+                        onclick="closeToast(this)">
+                    &times;
+                </button>
+            </div>
+        @endif
+
+    </div>
+
     <main>
         @yield('content')
     </main>
+
+    <script>
+        function closeToast(button) {
+            const toast = button.closest('.toast');
+            toast.classList.add('hide');
+
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+        }
+
+        document.querySelectorAll('.toast').forEach(toast => {
+            setTimeout(() => {
+                if (toast.isConnected) {
+                    toast.classList.add('hide');
+
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }
+            }, 3500);
+        });
+    </script>
 
 </body>
 </html>

@@ -103,10 +103,6 @@
         vertical-align: middle;
     }
 
-    .books-table tbody tr:last-child td {
-        border-bottom: 1px solid #e5eaf0;
-    }
-
     .books-table tbody tr:hover {
         background: #f8faff;
     }
@@ -142,6 +138,10 @@
         gap: 7px;
         align-items: center;
         white-space: nowrap;
+    }
+
+    .action-buttons form {
+        margin: 0;
     }
 
     .btn-action {
@@ -187,6 +187,132 @@
         color: #64748b !important;
     }
 
+    /* Modal Konfirmasi Hapus */
+    .delete-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(15, 23, 42, 0.55);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .delete-modal.show {
+        display: flex;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+        animation: modalFade 0.2s ease;
+    }
+
+    @keyframes modalFade {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .modal-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.modal-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff0ef;
+    color: #EF4438;
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.modal-content h2 {
+    color: #193A60;
+    font-size: 21px;
+    margin: 0;
+}
+
+    .modal-description {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .book-delete-info {
+        background: #f4f7fb;
+        border: 1px solid #e5eaf0;
+        border-radius: 8px;
+        padding: 13px;
+        margin-bottom: 23px;
+    }
+
+    .book-delete-info span {
+        display: block;
+        color: #193A60;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .btn-cancel,
+    .btn-confirm-delete {
+        padding: 11px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-cancel {
+        background: #fff;
+        color: #193A60;
+        border: 1px solid #cbd5e1;
+    }
+
+    .btn-cancel:hover {
+        background: #f1f5f9;
+    }
+
+    .btn-confirm-delete {
+        background: #EF4438;
+        color: #fff;
+        border: 1px solid #EF4438;
+    }
+
+    .btn-confirm-delete:hover {
+        background: #d9362c;
+    }
+
     @media (max-width: 600px) {
         .books-container h1 {
             font-size: 24px;
@@ -199,6 +325,10 @@
         .books-header {
             align-items: flex-start;
         }
+
+        .modal-content {
+            padding: 23px 20px;
+        }
     }
 </style>
 
@@ -209,12 +339,6 @@
     <p class="books-description">
         Kelola data buku yang tersedia di perpustakaan.
     </p>
-
-    @if(session('success'))
-        <div class="success-message">
-            {{ session('success') }}
-        </div>
-    @endif
 
     <div class="books-header">
         <h3>Data Buku</h3>
@@ -279,12 +403,15 @@
 
                                 <form action="{{ route('books.destroy', $book->id) }}"
                                       method="POST"
-                                      onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
+                                      class="delete-form"
+                                      data-title="{{ $book->title }}">
 
                                     @csrf
                                     @method('DELETE')
 
-                                    <button type="submit" class="btn-action btn-delete">
+                                    <button type="button"
+                                            class="btn-action btn-delete"
+                                            onclick="openDeleteModal(this)">
                                         Hapus
                                     </button>
 
@@ -307,5 +434,97 @@
     </div>
 
 </div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="delete-modal" id="deleteModal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+   <div class="modal-icon">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="26"
+         height="26"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M3 6h18"/>
+        <path d="M8 6V4h8v2"/>
+        <path d="m19 6-1 14H6L5 6"/>
+        <path d="M10 11v6"/>
+        <path d="M14 11v6"/>
+    </svg>
+</div>
+    <h2>Konfirmasi Hapus Buku</h2>
+</div>
+
+        <p class="modal-description">
+            Apakah kamu yakin ingin menghapus buku ini?
+            Data yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+
+        <div class="book-delete-info">
+            <span id="deleteBookTitle"></span>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button"
+                    class="btn-cancel"
+                    onclick="closeDeleteModal()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn-confirm-delete"
+                    onclick="confirmDelete()">
+                Ya, Hapus
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    let selectedDeleteForm = null;
+
+    function openDeleteModal(button) {
+        selectedDeleteForm = button.closest('.delete-form');
+
+        const bookTitle = selectedDeleteForm.dataset.title;
+
+        document.getElementById('deleteBookTitle').textContent = bookTitle;
+
+        document.getElementById('deleteModal').classList.add('show');
+    }
+
+    function closeDeleteModal() {
+        document.getElementById('deleteModal').classList.remove('show');
+        selectedDeleteForm = null;
+    }
+
+    function confirmDelete() {
+        if (selectedDeleteForm) {
+            selectedDeleteForm.submit();
+        }
+    }
+
+    // Menutup modal jika area luar modal diklik
+    document.getElementById('deleteModal').addEventListener('click', function(event) {
+        if (event.target === this) {
+            closeDeleteModal();
+        }
+    });
+
+    // Menutup modal menggunakan tombol Escape
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeDeleteModal();
+        }
+    });
+</script>
 
 @endsection

@@ -96,7 +96,7 @@
     }
 
     .return-button {
-        background: #EF4438;
+        background: #218653;
         color: white;
         border: none;
         padding: 11px 18px;
@@ -107,12 +107,114 @@
     }
 
     .return-button:hover {
-        background: #d9362c;
+        background: #176b40;
     }
 
     .return-section {
         text-align: right;
         margin-top: 20px;
+    }
+
+    /* Modal Pengembalian */
+    .return-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .return-modal-content {
+        background: white;
+        width: 100%;
+        max-width: 430px;
+        padding: 30px;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+        animation: modalAppear 0.2s ease;
+    }
+
+    .return-modal-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .return-modal-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: #e8f5ee;
+        color: #218653;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .return-modal-content h2 {
+        color: #193A60;
+        font-size: 21px;
+        margin: 0;
+    }
+
+    .return-modal-content p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .return-modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .return-cancel,
+    .return-confirm {
+        padding: 11px 18px;
+        border-radius: 7px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        font-size: 14px;
+    }
+
+    .return-cancel {
+        background: white;
+        color: #193A60;
+        border: 1px solid #193A60;
+    }
+
+    .return-confirm {
+        background: #218653;
+        color: white;
+    }
+
+    .return-cancel:hover {
+        background: #f0f3f7;
+    }
+
+    .return-confirm:hover {
+        background: #176b40;
+    }
+
+    @keyframes modalAppear {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     @media (max-width: 600px) {
@@ -122,6 +224,19 @@
 
         .detail-card {
             padding: 18px;
+        }
+
+        .return-modal-content {
+            padding: 24px 18px;
+        }
+
+        .return-modal-actions {
+            flex-direction: column-reverse;
+        }
+
+        .return-cancel,
+        .return-confirm {
+            width: 100%;
         }
     }
 </style>
@@ -221,12 +336,13 @@
         @if($borrowing->status === 'borrowed')
             <div class="return-section">
                 <form action="{{ route('borrowings.return', $borrowing->id) }}"
-                      method="POST">
+                      method="POST"
+                      id="returnForm">
                     @csrf
 
-                    <button type="submit"
+                    <button type="button"
                         class="return-button"
-                        onclick="return confirm('Yakin ingin mengembalikan semua buku?')">
+                        onclick="openReturnModal()">
                         Kembalikan Buku
                     </button>
                 </form>
@@ -235,4 +351,65 @@
     </div>
 
 </div>
+
+<!-- Modal Konfirmasi Pengembalian -->
+<div class="return-modal" id="returnModal">
+    <div class="return-modal-content">
+
+        <div class="return-modal-heading">
+            <div class="return-modal-icon">
+                ✓
+            </div>
+
+            <h2>Konfirmasi Pengembalian Buku</h2>
+        </div>
+
+        <p>
+            Apakah Anda yakin ingin mengembalikan semua buku
+            dalam transaksi peminjaman ini?
+        </p>
+
+        <div class="return-modal-actions">
+            <button type="button"
+                class="return-cancel"
+                onclick="closeReturnModal()">
+                Batal
+            </button>
+
+            <button type="button"
+                class="return-confirm"
+                onclick="confirmReturn()">
+                Ya, Kembalikan
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function openReturnModal() {
+        document.getElementById('returnModal').style.display = 'flex';
+    }
+
+    function closeReturnModal() {
+        document.getElementById('returnModal').style.display = 'none';
+    }
+
+    function confirmReturn() {
+        document.getElementById('returnForm').submit();
+    }
+
+    document.getElementById('returnModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeReturnModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeReturnModal();
+        }
+    });
+</script>
+
 @endsection

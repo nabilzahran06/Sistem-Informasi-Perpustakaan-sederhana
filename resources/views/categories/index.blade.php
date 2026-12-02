@@ -128,12 +128,6 @@
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="category-alert category-success">
-            {{ session('success') }}
-        </div>
-    @endif
-
     @if(session('error'))
         <div class="category-alert category-error">
             {{ session('error') }}

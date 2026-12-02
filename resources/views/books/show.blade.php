@@ -1,200 +1,152 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Buku</title>
+@extends('layouts.app')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+@section('title', 'Detail Buku')
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f7fb;
-            color: #333;
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
+@section('content')
 
-        .container {
-            width: 100%;
-            max-width: 750px;
-            margin: 0 auto;
-        }
+<style>
+    .container {
+        width: 100%;
+        max-width: 750px;
+        margin: 0 auto;
+    }
 
-        .breadcrumb {
-            font-size: 14px;
-            color: #777;
-            margin-bottom: 24px;
-        }
+    .page-header {
+        margin-bottom: 25px;
+    }
 
-        .breadcrumb a {
-            color: #193A60;
-            text-decoration: none;
-        }
+    .page-header h1 {
+        font-size: 28px;
+        color: #193A60;
+        margin-bottom: 8px;
+    }
 
-        .breadcrumb a:hover {
-            text-decoration: underline;
-        }
+    .page-header p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+    }
 
-        .page-header {
-            margin-bottom: 25px;
+    .card {
+        background-color: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 32px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+        padding-bottom: 22px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-header h2 {
+        font-size: 20px;
+        color: #193A60;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 17px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #193A60;
+    }
+
+    .detail-value {
+        font-size: 14px;
+        color: #444;
+        text-align: right;
+    }
+
+    .category-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        background-color: #eaf0f8;
+        color: #193A60;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .card-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 25px;
+        padding-top: 22px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-back {
+        display: inline-block;
+        padding: 12px 20px;
+        background-color: #193A60;
+        color: white;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s;
+    }
+
+    .btn-back:hover {
+        background-color: #122d4b;
+    }
+
+    @media (max-width: 480px) {
+        .card {
+            padding: 22px 18px;
         }
 
         .page-header h1 {
-            font-size: 28px;
-            color: #193A60;
-            margin-bottom: 8px;
-        }
-
-        .page-header p {
-            color: #64748b;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .card {
-            background-color: #fff;
-            border: 1px solid #e5e5e5;
-            border-radius: 12px;
-            padding: 32px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-        }
-
-        .card-header {
-            padding-bottom: 22px;
-            margin-bottom: 22px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .card-header h2 {
-            font-size: 20px;
-            color: #193A60;
-            margin-bottom: 8px;
-        }
-
-        .book-id {
-            display: inline-block;
-            padding: 6px 10px;
-            background-color: #eaf0f8;
-            color: #193A60;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .detail-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
+            font-size: 24px;
         }
 
         .detail-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding: 17px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .detail-item:last-child {
-            border-bottom: none;
-        }
-
-        .detail-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: #193A60;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 7px;
         }
 
         .detail-value {
-            font-size: 14px;
-            color: #444;
-            text-align: right;
+            text-align: left;
         }
-
-        .category-badge {
-            display: inline-block;
-            padding: 6px 12px;
-            background-color: #eaf0f8;
-            color: #193A60;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .card-actions {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 25px;
-            padding-top: 22px;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .btn-back {
-            display: inline-block;
-            padding: 12px 20px;
-            background-color: #193A60;
-            color: white;
-            border-radius: 7px;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.2s;
-        }
-
-        .btn-back:hover {
-            background-color: #122d4b;
-        }
-
-        @media (max-width: 480px) {
-            body {
-                padding: 25px 14px;
-            }
-
-            .card {
-                padding: 22px 18px;
-            }
-
-            .page-header h1 {
-                font-size: 24px;
-            }
-
-            .detail-item {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 7px;
-            }
-
-            .detail-value {
-                text-align: left;
-            }
-        }
-    </style>
-</head>
-
-<body>
+    }
+</style>
 
 <div class="container">
 
-    
-
     <div class="page-header">
         <h1>Detail Buku</h1>
-        <p>Informasi lengkap mengenai buku yang tersimpan dalam sistem perpustakaan.</p>
+        <p>
+            Informasi lengkap mengenai buku yang tersimpan
+            dalam sistem perpustakaan.
+        </p>
     </div>
 
     <div class="card">
 
         <div class="card-header">
             <h2>{{ $book->title }}</h2>
-
         </div>
 
         <div class="detail-list">
@@ -244,5 +196,4 @@
 
 </div>
 
-</body>
-</html>
+@endsection
