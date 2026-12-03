@@ -198,7 +198,7 @@
         align-items: center;
         padding: 20px;
     }
-
+    
     .delete-modal.show {
         display: flex;
     }

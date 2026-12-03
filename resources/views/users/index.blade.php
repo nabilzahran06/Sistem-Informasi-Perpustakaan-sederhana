@@ -320,7 +320,18 @@
     <div class="modal-content">
 
         <div class="modal-heading">
-            <div class="modal-icon">!</div>
+            <div class="modal-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="26" height="26" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"/>
+                <path d="M8 6V4h8v2"/>
+                <path d="m19 6-1 14H6L5 6"/>
+                <path d="M10 11v6"/>
+                <path d="M14 11v6"/>
+            </svg>
+        </div>
             <h2>Konfirmasi Hapus Pengguna</h2>
         </div>
 
