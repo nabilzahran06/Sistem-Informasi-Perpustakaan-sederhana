@@ -10,11 +10,32 @@ use Illuminate\Support\Facades\Gate;
 class BookController
 {
     // Menampilkan daftar buku beserta kategorinya
-    public function index()
+   public function index(Request $request)
     {
-        $books = Book::with('category')->get();
+    $search = $request->search;
+    $categoryId = $request->category_id;
 
-        return view('books.index', compact('books'));
+    $books = Book::with('category')
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('author', 'like', "%{$search}%");
+            });
+        })
+        ->when($categoryId, function ($query, $categoryId) {
+            $query->where('category_id', $categoryId);
+        })
+        ->paginate(10)
+        ->withQueryString();
+
+    $categories = Category::orderBy('name')->get();
+
+    return view('books.index', compact(
+        'books',
+        'search',
+        'categories',
+        'categoryId'
+    ));
     }
 
     // Menampilkan detail buku

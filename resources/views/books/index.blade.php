@@ -232,9 +232,9 @@
     text-align: center;
     gap: 12px;
     margin-bottom: 15px;
-}
+    }
 
-.modal-icon {
+    .modal-icon {
     width: 52px;
     height: 52px;
     display: flex;
@@ -246,13 +246,13 @@
     font-size: 26px;
     font-weight: bold;
     margin: 0;
-}
+    }
 
-.modal-content h2 {
+    .modal-content h2 {
     color: #193A60;
     font-size: 21px;
     margin: 0;
-}
+    }
 
     .modal-description {
         color: #64748b;
@@ -330,6 +330,70 @@
             padding: 23px 20px;
         }
     }
+
+    .pagination {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    }
+
+    .search-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    }
+
+    .search-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    }
+
+    .search-form input:focus {
+    border-color: #193A60;
+    }
+
+    .search-form button,
+    .btn-reset {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    }
+
+    .search-form button {
+    background: #193A60;
+    color: white;
+    }
+
+    .search-form button:hover {
+    background: #122d4b;
+    }
+
+    .btn-reset {
+    background: #e5eaf0;
+    color: #193A60;
+    }
+
+
+    .search-form select {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #334155;
+    background: white;
+    cursor: pointer;
+    min-width: 170px;
+    }
 </style>
 
 <div class="books-container">
@@ -344,22 +408,50 @@
         <h3>Data Buku</h3>
 
         <a href="{{ route('books.create') }}" class="btn-add">
-            + Tambah Buku
+        + Tambah Buku
         </a>
     </div>
 
-    <div class="table-container">
+    
+    <form action="{{ route('books.index') }}" method="GET" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Cari judul atau penulis buku..."
+            value="{{ $search ?? '' }}"
+        >
 
-        <table class="books-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Judul Buku</th>
-                    <th>Penulis</th>
-                    <th>Tahun</th>
-                    <th>Stok</th>
-                    <th>Kategori</th>
-                    <th>Aksi</th>
+        <select name="category_id">
+        <option value="">Semua Kategori</option>
+
+        @foreach($categories as $category)
+            <option value="{{ $category->id }}"
+                {{ ($categoryId ?? '') == $category->id ? 'selected' : '' }}>
+                {{ $category->name }}
+            </option>
+        @endforeach
+    </select>
+
+    <button type="submit">Cari</button>
+
+    @if(!empty($search) || !empty($categoryId))
+        <a href="{{ route('books.index') }}" class="btn-reset">Reset</a>
+    @endif
+</form>
+
+
+<div class="table-container">
+
+    <table class="books-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Judul Buku</th>
+                <th>Penulis</th>
+                <th>Tahun</th>
+                <th>Stok</th>
+                <th>Kategori</th>
+                <th>Aksi</th>
                 </tr>
             </thead>
 
@@ -430,6 +522,10 @@
                 @endforelse
             </tbody>
         </table>
+
+        <div class="pagination">
+            {{ $books->links() }}
+        </div>
 
     </div>
 

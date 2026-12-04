@@ -135,7 +135,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            width: 350px;
+            width: 320px;
             max-width: calc(100% - 30px);
         }
 

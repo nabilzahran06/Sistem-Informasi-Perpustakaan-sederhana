@@ -248,13 +248,6 @@
     <a href="{{ route('borrowings.index') }}" class="back-button">
         Kembali
     </a>
-
-    @if(session('success'))
-        <div class="success-message">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="detail-card">
         <h3>Informasi Peminjaman</h3>
 
