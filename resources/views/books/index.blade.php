@@ -452,10 +452,10 @@
                 <th>Stok</th>
                 <th>Kategori</th>
                 <th>Aksi</th>
-                </tr>
-            </thead>
+            </tr>
+        </thead>
 
-            <tbody>
+        <tbody>
                 @forelse($books as $book)
                     <tr>
                         <td>

@@ -287,9 +287,9 @@
 
         <div class="nav-menu">
             <a href="{{ route('dashboard') }}">Dashboard</a>
-            <a href="{{ route('books.index') }}">Books</a>
-            <a href="{{ route('categories.index') }}">Categories</a>
-            <a href="{{ route('members.index') }}">Members</a>
+            <a href="{{ route('books.index') }}">Buku</a>
+            <a href="{{ route('categories.index') }}">Kategori</a>
+            <a href="{{ route('members.index') }}">Anggota</a>
             <a href="{{ route('borrowings.index') }}">Peminjaman</a>
             <a href="{{ route('users.index') }}">Pengguna</a>
 
