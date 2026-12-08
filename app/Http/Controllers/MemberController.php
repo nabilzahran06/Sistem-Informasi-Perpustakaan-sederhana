@@ -40,16 +40,12 @@ class MemberController
             'address' => 'nullable|string',
         ]);
 
-        // Menyamakan member_number dengan member_code
-        $validated['member_number'] = $validated['member_code'];
-
         Member::create($validated);
 
         return redirect()->route('members.index')
             ->with('success', 'Anggota berhasil ditambahkan.');
     }
 
-    // Menampilkan form edit anggota
     public function edit(int $id)
     {
         $member = Member::findOrFail($id);
@@ -57,7 +53,6 @@ class MemberController
         return view('members.edit', compact('member'));
     }
 
-    // Memperbarui data anggota
     public function update(Request $request, int $id)
     {
         $member = Member::findOrFail($id);
@@ -70,7 +65,6 @@ class MemberController
             'address' => 'nullable|string',
         ]);
 
-        // Menyamakan member_number dengan member_code
         $validated['member_number'] = $validated['member_code'];
 
         $member->update($validated);
@@ -79,7 +73,6 @@ class MemberController
             ->with('success', 'Anggota berhasil diperbarui.');
     }
 
-    // Menghapus anggota
     public function destroy(int $id)
     {
         $member = Member::findOrFail($id);

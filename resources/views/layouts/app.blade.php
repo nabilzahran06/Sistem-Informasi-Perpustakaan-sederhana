@@ -8,7 +8,9 @@
     <title>@yield('title', 'Sistem Informasi Perpustakaan')</title>
 
     <style>
-        * {
+        * 
+    
+        {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -20,14 +22,14 @@
             color: #263445;
         }
 
-        nav {
+        .main-nav {
             background: #17365d;
             color: white;
             padding: 20px 35px;
             box-shadow: 0 3px 10px rgba(0,0,0,0.12);
         }
 
-        nav h2 {
+        .main-nav h2 {
             font-size: 23px;
             margin-bottom: 0;
         }
@@ -80,9 +82,10 @@
         }
 
         main {
-            max-width: 1200px;
-            margin: 35px auto;
-            padding: 0 25px;
+        width: calc(100% - 60px);
+        max-width: 1500px;
+        margin: 35px auto;
+        padding: 0;
         }
 
         main h1 {
@@ -91,7 +94,8 @@
             color: #17365d;
         }
 
-        main h2, main h3 {
+        main h2,
+        main h3 {
             margin-bottom: 15px;
         }
 
@@ -111,7 +115,8 @@
             margin-top: 15px;
         }
 
-        main th, main td {
+        main th,
+        main td {
             padding: 12px;
             border: 1px solid #e1e7ef;
             text-align: left;
@@ -126,118 +131,110 @@
             cursor: pointer;
         }
 
-        /* Toast Notification */
-        .toast-container {
-            position: fixed;
-            top: 5px;
-            right: 25px;
-            z-index: 10000;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 320px;
-            max-width: calc(100% - 30px);
-        }
-
-        .toast {
+        .global-alert {
+            width: calc(100% - 60px);
+            max-width: 1500px;
+            margin: 20px auto 0;
+            padding: 14px 18px;
+            border-radius: 7px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 16px;
-            background: white;
-            border-radius: 9px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.13);
-            animation: toastSlide 0.3s ease;
+            gap: 8px;
+            font-size: 14px;
+            transition: opacity 0.5s ease;
+        }
+
+        .global-alert.success {
+            background: #eaf7ee;
+            color: #268447;
             border-left: 4px solid #268447;
         }
 
-        .toast.success {
-            border-left-color: #268447;
+        .global-alert.error {
+            background: #fff0ef;
+            color: #d93636;
+            border-left: 4px solid #EF4438;
         }
 
-        .toast.error {
-            border-left-color: #EF4438;
-        }
-
-        .toast-icon {
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #e8f5e9;
-            color: #268447;
-            font-size: 17px;
+        .global-alert strong {
             font-weight: bold;
         }
 
-        .toast.error .toast-icon {
-            background: #fff0ef;
-            color: #EF4438;
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+            width: 100%;
         }
 
-        .toast-content {
-            flex: 1;
-        }
-
-        .toast-content strong {
-            display: block;
-            color: #193A60;
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-
-        .toast-content p {
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.4;
-            margin: 0;
-        }
-
-        .toast-close {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            font-size: 20px;
-            cursor: pointer;
-            padding: 0 3px;
-        }
-
-        .toast-close:hover {
+        .pagination-container nav {
+            background: transparent;
             color: #334155;
+            padding: 0;
+            box-shadow: none;
+            width: 100%;
+            max-width: 650px;
         }
 
-        .toast.hide {
-            animation: toastFade 0.3s ease forwards;
+        .pagination-container nav > div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        @keyframes toastSlide {
-            from {
-                opacity: 0;
-                transform: translateX(25px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        .pagination-container nav p {
+            margin: 0;
+            font-size: 13px;
+            color: #64748b;
         }
 
-        @keyframes toastFade {
-            to {
-                opacity: 0;
-                transform: translateX(25px);
-            }
+        .pagination-container nav a,
+        .pagination-container nav span {
+            font-size: 14px;
+        }
+
+        .pagination-container nav a {
+            text-decoration: none;
+        }
+
+        .pagination-container nav svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+
+        .pagination-container nav a,
+        .pagination-container nav span[aria-current="page"] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            min-height: 34px;
+            padding: 7px 11px;
+            border-radius: 6px;
+        }
+
+        .pagination-container nav a:hover {
+            background: #eaf0f7;
+            color: #17365d;
+        }
+
+        .pagination-container nav span[aria-current="page"] {
+            background: #17365d;
+            color: white;
+        }
+
+        .pagination-container nav span[aria-disabled="true"] {
+            color: #94a3b8;
         }
 
         @media (max-width: 600px) {
-            nav {
+            .main-nav {
                 padding: 18px;
             }
 
-            nav h2 {
+            .main-nav h2 {
                 font-size: 21px;
             }
 
@@ -269,18 +266,20 @@
                 padding: 0 15px;
             }
 
-            .toast-container {
-                top: 15px;
-                right: 15px;
-                width: auto;
+            .pagination-container nav > div {
+                justify-content: center;
+            }
+
+            .pagination-container nav p {
+                text-align: center;
             }
         }
     </style>
 </head>
 
 <body>
-
-    <nav>
+    <nav class="main-nav">
+        
         <h2>Sistem Informasi Perpustakaan</h2>
 
         <hr class="nav-divider">
@@ -300,68 +299,51 @@
         </div>
     </nav>
 
-    {{-- Toast Notification --}}
-    <div class="toast-container">
+    
+    @if(session('success'))
+        <div class="global-alert success">
+            <strong>Berhasil!</strong>
+            <span>{{ session('success') }}</span>
+        </div>
+    @endif
 
-        @if(session('success'))
-            <div class="toast success">
-                <div class="toast-icon">✓</div>
-
-                <div class="toast-content">
-                    <strong>Berhasil!</strong>
-                    <p>{{ session('success') }}</p>
-                </div>
-
-                <button type="button" class="toast-close"
-                        onclick="closeToast(this)">
-                    &times;
-                </button>
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div class="toast error">
-                <div class="toast-icon">!</div>
-
-                <div class="toast-content">
-                    <strong>Gagal!</strong>
-                    <p>{{ session('error') }}</p>
-                </div>
-
-                <button type="button" class="toast-close"
-                        onclick="closeToast(this)">
-                    &times;
-                </button>
-            </div>
-        @endif
-
-    </div>
+    @if(session('error'))
+        <div class="global-alert error">
+            <strong>Gagal!</strong>
+            <span>{{ session('error') }}</span>
+        </div>
+    @endif
 
     <main>
         @yield('content')
     </main>
 
     <script>
-        function closeToast(button) {
-            const toast = button.closest('.toast');
-            toast.classList.add('hide');
+    document.querySelectorAll(
+        '.alert, .category-alert, .member-alert, .book-alert, .borrowing-alert'
+    ).forEach(alert => {
+        setTimeout(() => {
+            alert.style.transition = 'opacity 0.5s ease';
+            alert.style.opacity = '0';
 
             setTimeout(() => {
-                toast.remove();
-            }, 300);
-        }
+                alert.remove();
+            }, 500);
+        }, 3000);
+    });
+    </script>
 
-        document.querySelectorAll('.toast').forEach(toast => {
+    <script>
+        document.querySelectorAll('.global-alert').forEach(alert => {
+        setTimeout(() => {
+            alert.style.opacity = '0';
+
             setTimeout(() => {
-                if (toast.isConnected) {
-                    toast.classList.add('hide');
+                alert.remove();
+            }, 500);
 
-                    setTimeout(() => {
-                        toast.remove();
-                    }, 300);
-                }
-            }, 3500);
-        });
+        }, 3000);
+    });
     </script>
 
 </body>

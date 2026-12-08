@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Gate;
 
 class BookController
 {
-    // Menampilkan daftar buku beserta kategorinya
    public function index(Request $request)
     {
     $search = $request->search;
@@ -38,7 +37,6 @@ class BookController
     ));
     }
 
-    // Menampilkan detail buku
     public function show(int $id)
     {
         $book = Book::with('category')->findOrFail($id);
@@ -46,7 +44,6 @@ class BookController
         return view('books.show', compact('book'));
     }
 
-    // Menampilkan halaman tambah buku
     public function create()
     {
         $categories = Category::orderBy('name')->get();
@@ -54,7 +51,6 @@ class BookController
         return view('books.create', compact('categories'));
     }
 
-    // Menyimpan buku baru
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -71,7 +67,6 @@ class BookController
             ->with('success', 'Buku berhasil ditambahkan.');
     }
 
-    // Menampilkan halaman edit buku
     public function edit(Book $book)
     {
         $totalBooks = Book::count();
@@ -84,7 +79,6 @@ class BookController
         ));
     }
 
-    // Memperbarui data buku
     public function update(Request $request, Book $book)
     {
         $validated = $request->validate([
@@ -101,7 +95,6 @@ class BookController
             ->with('success', 'Buku berhasil diperbarui.');
     }
 
-    // Menghapus buku dengan pemeriksaan hak akses
     public function destroy(Book $book)
     {
         Gate::authorize('delete', $book);

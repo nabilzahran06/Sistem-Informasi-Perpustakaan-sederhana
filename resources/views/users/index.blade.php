@@ -6,8 +6,9 @@
 @section('content')
 <style>
     .users-container {
-        max-width: 1000px;
-        margin: 0 auto;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
     }
 
     .users-container h1 {
@@ -114,7 +115,6 @@
         padding: 25px;
     }
 
-    /* Modal Hapus Pengguna */
     .delete-modal {
         display: none;
         position: fixed;
@@ -315,7 +315,6 @@
 
 </div>
 
-<!-- Modal Konfirmasi Hapus -->
 <div class="delete-modal" id="deleteModal">
     <div class="modal-content">
 

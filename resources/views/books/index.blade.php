@@ -187,7 +187,6 @@
         color: #64748b !important;
     }
 
-    /* Modal Konfirmasi Hapus */
     .delete-modal {
         display: none;
         position: fixed;
@@ -523,15 +522,10 @@
             </tbody>
         </table>
 
-        <div class="pagination">
-            {{ $books->links() }}
-        </div>
-
-    </div>
-
+        <div class="pagination-container">
+    {{ $books->links('vendor.pagination.custom') }}
 </div>
 
-<!-- Modal Konfirmasi Hapus -->
 <div class="delete-modal" id="deleteModal">
 
     <div class="modal-content">
@@ -608,14 +602,14 @@
         }
     }
 
-    // Menutup modal jika area luar modal diklik
+    
     document.getElementById('deleteModal').addEventListener('click', function(event) {
         if (event.target === this) {
             closeDeleteModal();
         }
     });
 
-    // Menutup modal menggunakan tombol Escape
+    
     document.addEventListener('keydown', function(event) {
         if (event.key === 'Escape') {
             closeDeleteModal();

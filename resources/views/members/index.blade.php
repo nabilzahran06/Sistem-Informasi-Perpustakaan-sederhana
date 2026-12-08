@@ -6,9 +6,10 @@
 @section('content')
 <style>
     .members-container {
-        max-width: 1100px;
-        margin: 0 auto;
-    }
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
 
     .members-container h1 {
         color: #193A60;
@@ -224,12 +225,6 @@
     <a href="{{ route('members.create') }}" class="add-member-button">
         + Tambah Anggota
     </a>
-
-    @if(session('success'))
-        <div class="success-message">
-            {{ session('success') }}
-        </div>
-    @endif
 
     <div class="table-card">
         @if($members->count() > 0)

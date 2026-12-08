@@ -43,7 +43,7 @@ class BorrowingController
             'books.*.quantity' => 'required|integer|min:1',
         ]);
 
-         DB::transaction(function () use ($validated) {
+        DB::transaction(function () use ($validated) {
         $borrowingDate = now()->toDateString();
 
         $borrowing = Borrowing::create([
@@ -78,27 +78,27 @@ class BorrowingController
         return redirect()
             ->route('borrowings.index')
             ->with('success', 'Peminjaman berhasil dicatat.');
-   }
-
-
-   public function show(int $id)
-    {
-    $borrowing = Borrowing::with([
-        'user',
-        'member',
-        'borrowingDetails.book',
-    ])->findOrFail($id);
-
-    return view('borrowings.show', compact('borrowing'));
     }
 
 
-public function returnBorrowing(int $id)
-{
-    DB::transaction(function () use ($id) {
+    public function show(int $id)
+    {
+        $borrowing = Borrowing::with([
+        'user',
+        'member',
+        'borrowingDetails.book',
+        ])->findOrFail($id);
+
+        return view('borrowings.show', compact('borrowing'));
+    }
+
+
+    public function returnBorrowing(int $id)
+    {
+        DB::transaction(function () use ($id) {
         $borrowing = Borrowing::whereKey($id)
-            ->lockForUpdate()
-            ->firstOrFail();
+        ->lockForUpdate()
+        ->firstOrFail();
 
         if ($borrowing->status !== 'borrowed') {
             throw ValidationException::withMessages([
@@ -128,7 +128,5 @@ public function returnBorrowing(int $id)
     return redirect()
         ->route('borrowings.show', $id)
         ->with('success', 'Buku berhasil dikembalikan.');
-}
-
-
+    }
 }

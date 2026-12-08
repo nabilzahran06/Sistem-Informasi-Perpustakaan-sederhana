@@ -39,53 +39,52 @@ class UserController
     }
 
 
-public function edit( int $id)
-{
-    $user = User::findOrFail($id);
+    public function edit( int $id)
+    {
+        $user = User::findOrFail($id);
 
-    return view('users.edit', compact('user'));
-}
+        return view('users.edit', compact('user'));
+    }
 
-public function update(Request $request,int  $id)
-{
-    $user = User::findOrFail($id);
+    public function update(Request $request,int  $id)
+    {
+        $user = User::findOrFail($id);
 
-    $validated = $request->validate([
+        $validated = $request->validate
+        ([
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email,' . $user->id,
         'password' => 'nullable|string|min:8',
         'role' => 'required|in:admin,petugas',
-    ]);
+        ]);
 
-    if (!empty($validated['password'])) {
-        $validated['password'] = Hash::make($validated['password']);
-    } else {
+        if (!empty($validated['password'])) {
+            $validated['password'] = Hash::make($validated['password']);
+        } else {
         unset($validated['password']);
+        }
+
+        $user->update($validated);
+
+        return redirect()->route('users.index')
+            ->with('success', 'User berhasil diperbarui.');
     }
 
-    $user->update($validated);
 
-    return redirect()->route('users.index')
-        ->with('success', 'User berhasil diperbarui.');
-}
+    public function destroy(int  $id)
+    {
+        $user = User::findOrFail($id);
 
+        if ($user->id ===  Auth::id()) {
+            return back()->with(
+                'error',
+                'Tidak bisa menghapus akun yang sedang digunakan.'
+            );
+        }
 
-public function destroy(int  $id)
-{
-    $user = User::findOrFail($id);
+        $user->delete();
 
-    if ($user->id ===  Auth::id()) {
-        return back()->with(
-            'error',
-            'Tidak bisa menghapus akun yang sedang digunakan.'
-        );
+        return redirect()->route('users.index')
+            ->with('success', 'User berhasil dihapus.');
     }
-
-    $user->delete();
-
-    return redirect()->route('users.index')
-        ->with('success', 'User berhasil dihapus.');
-}
-
-
 }
